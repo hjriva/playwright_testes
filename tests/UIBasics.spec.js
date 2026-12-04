@@ -1,3 +1,5 @@
+//será excluído depois
+
 const {test, expect} = require('@playwright/test')
 
 
@@ -84,6 +86,8 @@ test.only('Criar Conta2', async function ({page}) {
 
 
 })
+
+
 
 
 /*

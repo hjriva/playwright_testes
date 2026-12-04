@@ -6,3 +6,8 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+#Testes iniciais
+
+/tests/testetodo.spec.js
+/tests/UIBasics.spec.js
