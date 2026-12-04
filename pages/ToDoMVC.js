@@ -28,6 +28,8 @@ class Tarefa {
     await this.raiz.hover()
     await this.botaoExcluir.click()
   }
+
+
 }
 
 class Rodape {
@@ -64,6 +66,7 @@ class TodoPage {
     this.input = page.getByRole('textbox', { name: 'What needs to be done?' })
     this.itens = page.getByTestId('todo-item')
     this.rodape = new Rodape(page)
+    this.toggleAll = page.locator('#toggle-all')
   }
 
   async abrir() {
@@ -78,6 +81,16 @@ class TodoPage {
   tarefa(indice) {
     return new Tarefa(this.itens.nth(indice))
   }
+
+    async verificarBotoesExcluir(expect) {
+  const total = await this.itens.count()
+
+  for (let i = 0; i < total; i++) {
+    const tarefa = this.tarefa(i)
+    await tarefa.raiz.hover()
+    await expect(tarefa.botaoExcluir).toBeVisible()
+  }
+}
 }
 
 module.exports = { TodoPage, Tarefa, Rodape }
