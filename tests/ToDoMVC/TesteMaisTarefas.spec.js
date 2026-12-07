@@ -52,14 +52,50 @@ test.describe('Com mais tarefas', () => {
     await expect(todo.rodape.contador).toHaveText(contadorEsperado(numeroTestes - 1))
   })
 
-  test.describe('Filtros', () => {
+   test.describe('Filtros', () => {
     test.beforeEach(async () => {
       await todo.adicionar('Tarefa 6')
       await todo.tarefa(1).marcar()
       await todo.tarefa(3).marcar()
     })
 
-    // ...seus três testes de filtro, exatamente como estão
+    test('Filtro All', async () => {
+      await todo.rodape.filtrarPorTodas()
+
+      await expect(todo.itens).toHaveCount(numeroTestes + 1)
+      await expect(todo.rodape.contador)
+        .toHaveText(contadorEsperado(numeroTestes + 1, 2))
+      await expect(todo.rodape.filtroTodas).toHaveClass(/selected/)
+
+      await todo.verificarBotoesExcluir(expect)
+    })
+
+    test('Filtro Active', async () => {
+      await todo.rodape.filtrarPorAtivas()
+
+      await expect(todo.itens).toHaveText([
+        'Tarefa 1',
+        'Tarefa 3',
+        'Tarefa 5',
+        'Tarefa 6'
+      ])
+      await expect(todo.rodape.contador)
+        .toHaveText(contadorEsperado(numeroTestes + 1, 2))
+      await expect(todo.rodape.filtroAtivas).toHaveClass(/selected/)
+
+      await todo.verificarBotoesExcluir(expect)
+    })
+
+    test('Filtro Completed', async () => {
+      await todo.rodape.filtrarPorConcluidas()
+
+      await expect(todo.itens).toHaveText(['Tarefa 2', 'Tarefa 4'])
+      await expect(todo.rodape.contador)
+        .toHaveText(contadorEsperado(numeroTestes + 1, 2))
+      await expect(todo.rodape.filtroConcluidas).toHaveClass(/selected/)
+
+      await todo.verificarBotoesExcluir(expect)
+    })
   })
 
   test('Clear completed', async () => {
