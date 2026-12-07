@@ -1,0 +1,13 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+#Testes iniciais
+
+/tests/testetodo.spec.js
+/tests/UIBasics.spec.js
