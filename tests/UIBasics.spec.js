@@ -199,5 +199,13 @@ test.only('Child windows hadl', async ({ browser }) => {
   ]);
 
   const text = await newPage.locator(".red").textContent();
-  console.log(text);
+  const arrayText = text.split("@")
+  const email = arrayText[1].split(" ")[0]
+  console.log(email);
+
+  await page.locator("#username").fill(email)
+
+  await page.pause()
+  console.log(await page.locator("#username").inputValue());
+  
 });
